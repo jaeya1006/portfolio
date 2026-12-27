@@ -32,7 +32,7 @@ nav a[aria-current]:after{content:"";height:2px;position:absolute;bottom:-1px;ba
 .eyebrow:before{content:"";width:22px;height:3px;background:var(--blue)}
 h1{font-size:clamp(56px,5.4vw,76px);line-height:1.17;font-weight:770;letter-spacing:-.045em;margin:15px 0 17px}
 h1 span{display:inline-block;font-size:.43em;font-weight:620;letter-spacing:-.052em;color:var(--gray);margin-left:20px}
-.bio p{max-width:465px;font-size:20px;line-height:1.6;font-weight:510;letter-spacing:-.027em}
+.bio p{text-wrap:balance;max-width:465px;font-size:20px;line-height:1.6;font-weight:510;letter-spacing:-.027em}
 .skills{gap:12px;margin-top:22px;font-size:16px;font-weight:650;letter-spacing:0;color:#324968}
 i{display:inline-block;font-style:normal}
 .skills i,.sectionhead i{width:3px;height:3px;border-radius:50%;background:#8496b1}
@@ -49,7 +49,7 @@ i{display:inline-block;font-style:normal}
 .highlights strong small{font-size:.62em;color:inherit;font-weight:660}
 .highlights .thin{font-weight:430;color:#7b90b1;margin:0 3px}
 .highlights em{font-style:normal;color:var(--blue)}
-.highlights a>small{display:block;font-size:14px;color:#4d607c;font-weight:490}
+.highlights a>small{display:block;text-wrap:balance;font-size:14px;color:#4d607c;font-weight:490}
 .sectionhead,.payout figcaption,.benchmark figcaption,.accounts,footer .frame{justify-content:space-between}
 .sectionhead{padding-bottom:15px;border-bottom:2px solid var(--ink);font-size:22px;letter-spacing:-.033em;font-weight:740}
 .sectionhead span+span{font-size:15px;color:var(--mute);font-weight:550;gap:10px;letter-spacing:-.01em}

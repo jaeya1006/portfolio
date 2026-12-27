@@ -1,4 +1,10 @@
 'use strict';
+// Browsers usually open another local file in the PDF viewer.
+if (window.location.protocol === 'file:') {
+  const pdf = document.querySelector('.download');
+  pdf.removeAttribute('download');
+  pdf.textContent = 'PDF 열기';
+}
 const pointCases = {
   before: [3000, 0, '배정 전에는 고객에게 전액을 돌려줍니다. 30분 동안 배정되지 않아 자동 취소된 경우도 같습니다.'],
   after: [3000, 1000, '배정 후에는 결제액에서 최대 1,000P를 배송원에게 지급하고 나머지를 환불합니다.'],
