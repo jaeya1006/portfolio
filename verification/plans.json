@@ -1,0 +1,414 @@
+{
+  "revision": "300e0209ac51f3d9681e8f9ffd940fe3bbbadf0e",
+  "version": "12.3.3",
+  "plans": [
+    {
+      "schema": "as_built",
+      "name": "listed",
+      "sql": "SELECT COUNT(id) FROM company WHERE stock_code IS NOT NULL",
+      "rows": 2727,
+      "all_ms": [
+        0.171187034,
+        0.160477968,
+        0.160020923,
+        0.166371554,
+        0.173997313,
+        0.157936715,
+        0.164270345
+      ],
+      "median_ms": 0.164270345,
+      "final_plan": {
+        "query_optimization": {
+          "r_total_time_ms": 0.053333307
+        },
+        "query_block": {
+          "select_id": 1,
+          "cost": 0.403301835,
+          "r_loops": 1,
+          "r_total_time_ms": 0.164270345,
+          "nested_loop": [
+            {
+              "table": {
+                "table_name": "company",
+                "access_type": "range",
+                "possible_keys": [
+                  "idx_company_stock_code"
+                ],
+                "key": "idx_company_stock_code",
+                "key_length": "27",
+                "used_key_parts": [
+                  "stock_code"
+                ],
+                "loops": 1,
+                "r_loops": 1,
+                "rows": 2727,
+                "r_rows": 2727,
+                "cost": 0.403301835,
+                "r_table_time_ms": 0.115815524,
+                "r_other_time_ms": 0.044746452,
+                "r_engine_stats": {
+                  "pages_accessed": 14
+                },
+                "filtered": 100,
+                "r_total_filtered": 100,
+                "attached_condition": "company.stock_code is not null",
+                "r_filtered": 100,
+                "using_index": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schema": "as_built",
+      "name": "completed",
+      "sql": "SELECT COUNT(id) FROM analysis WHERE status = 'COMPLETED'",
+      "rows": 1000,
+      "all_ms": [
+        0.086978655,
+        0.09185414,
+        0.090019957,
+        0.091770131,
+        0.086376595,
+        0.087686725,
+        0.084145373
+      ],
+      "median_ms": 0.087686725,
+      "final_plan": {
+        "query_optimization": {
+          "r_total_time_ms": 0.017393731
+        },
+        "query_block": {
+          "select_id": 1,
+          "cost": 0.181548,
+          "r_loops": 1,
+          "r_total_time_ms": 0.084145373,
+          "nested_loop": [
+            {
+              "table": {
+                "table_name": "analysis",
+                "access_type": "ALL",
+                "loops": 1,
+                "r_loops": 1,
+                "rows": 1000,
+                "r_rows": 1000,
+                "cost": 0.181548,
+                "r_table_time_ms": 0.06401437,
+                "r_other_time_ms": 0.018463837,
+                "r_engine_stats": {
+                  "pages_accessed": 10
+                },
+                "filtered": 100,
+                "r_total_filtered": 100,
+                "attached_condition": "analysis.`status` = 'COMPLETED'",
+                "r_filtered": 100
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schema": "as_built",
+      "name": "changes",
+      "sql": "SELECT COUNT(*) FROM text_change t JOIN analysis a ON a.id = t.analysis_id WHERE a.status = 'COMPLETED'",
+      "rows": 1435000,
+      "all_ms": [
+        87.11421113,
+        82.7573236,
+        82.94815559,
+        83.71125452,
+        83.3884874,
+        85.2477034,
+        108.5619122
+      ],
+      "median_ms": 83.71125452,
+      "final_plan": {
+        "query_optimization": {
+          "r_total_time_ms": 0.063208289
+        },
+        "query_block": {
+          "select_id": 1,
+          "cost": 211.712767,
+          "r_loops": 1,
+          "r_total_time_ms": 108.5619122,
+          "nested_loop": [
+            {
+              "table": {
+                "table_name": "a",
+                "access_type": "ALL",
+                "possible_keys": [
+                  "PRIMARY"
+                ],
+                "loops": 1,
+                "r_loops": 1,
+                "rows": 1000,
+                "r_rows": 1000,
+                "cost": 0.181548,
+                "r_table_time_ms": 0.126421579,
+                "r_other_time_ms": 0.081624122,
+                "r_engine_stats": {
+                  "pages_accessed": 10
+                },
+                "filtered": 100,
+                "r_total_filtered": 100,
+                "attached_condition": "a.`status` = 'COMPLETED'",
+                "r_filtered": 100
+              }
+            },
+            {
+              "table": {
+                "table_name": "t",
+                "access_type": "ref",
+                "possible_keys": [
+                  "uk_text_change_no",
+                  "idx_text_change_type",
+                  "idx_text_change_list"
+                ],
+                "key": "uk_text_change_no",
+                "key_length": "8",
+                "used_key_parts": [
+                  "analysis_id"
+                ],
+                "ref": [
+                  "bench.a.id"
+                ],
+                "loops": 1000,
+                "r_loops": 1000,
+                "rows": 1423,
+                "r_rows": 1435,
+                "cost": 211.531219,
+                "r_table_time_ms": 94.9810779,
+                "r_other_time_ms": 13.36797815,
+                "r_engine_stats": {
+                  "pages_accessed": 6962,
+                  "pages_read_count": 2284,
+                  "pages_read_time_ms": 3.637211913
+                },
+                "filtered": 100,
+                "r_total_filtered": 100,
+                "r_filtered": 100,
+                "using_index": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schema": "candidate_status_index",
+      "name": "listed",
+      "sql": "SELECT COUNT(id) FROM company WHERE stock_code IS NOT NULL",
+      "rows": 2727,
+      "all_ms": [
+        0.162121132,
+        0.158995821,
+        0.158477769,
+        0.171497064,
+        0.158561777,
+        0.162187138,
+        0.157936715
+      ],
+      "median_ms": 0.158995821,
+      "final_plan": {
+        "query_optimization": {
+          "r_total_time_ms": 0.028728859
+        },
+        "query_block": {
+          "select_id": 1,
+          "cost": 0.403301835,
+          "r_loops": 1,
+          "r_total_time_ms": 0.157936715,
+          "nested_loop": [
+            {
+              "table": {
+                "table_name": "company",
+                "access_type": "range",
+                "possible_keys": [
+                  "idx_company_stock_code"
+                ],
+                "key": "idx_company_stock_code",
+                "key_length": "27",
+                "used_key_parts": [
+                  "stock_code"
+                ],
+                "loops": 1,
+                "r_loops": 1,
+                "rows": 2727,
+                "r_rows": 2727,
+                "cost": 0.403301835,
+                "r_table_time_ms": 0.1065316,
+                "r_other_time_ms": 0.049362912,
+                "r_engine_stats": {
+                  "pages_accessed": 14
+                },
+                "filtered": 100,
+                "r_total_filtered": 100,
+                "attached_condition": "company.stock_code is not null",
+                "r_filtered": 100,
+                "using_index": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schema": "candidate_status_index",
+      "name": "completed",
+      "sql": "SELECT COUNT(id) FROM analysis WHERE status = 'COMPLETED'",
+      "rows": 1000,
+      "all_ms": [
+        0.072851249,
+        0.083876346,
+        0.076394601,
+        0.075000463,
+        0.07376834,
+        0.073435307,
+        0.082477207
+      ],
+      "median_ms": 0.075000463,
+      "final_plan": {
+        "query_optimization": {
+          "r_total_time_ms": 0.046372614
+        },
+        "query_block": {
+          "select_id": 1,
+          "cost": 0.14918572,
+          "r_loops": 1,
+          "r_total_time_ms": 0.082477207,
+          "nested_loop": [
+            {
+              "table": {
+                "table_name": "analysis",
+                "access_type": "ref",
+                "possible_keys": [
+                  "probe_status"
+                ],
+                "key": "probe_status",
+                "key_length": "42",
+                "used_key_parts": [
+                  "status"
+                ],
+                "ref": [
+                  "const"
+                ],
+                "loops": 1,
+                "r_loops": 1,
+                "rows": 1000,
+                "r_rows": 1000,
+                "cost": 0.14918572,
+                "r_table_time_ms": 0.059383909,
+                "r_other_time_ms": 0.021468136,
+                "r_engine_stats": {
+                  "pages_accessed": 6
+                },
+                "filtered": 100,
+                "r_total_filtered": 100,
+                "attached_condition": "analysis.`status` = 'COMPLETED'",
+                "r_filtered": 100,
+                "using_index": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schema": "candidate_status_index",
+      "name": "changes",
+      "sql": "SELECT COUNT(*) FROM text_change t JOIN analysis a ON a.id = t.analysis_id WHERE a.status = 'COMPLETED'",
+      "rows": 1435000,
+      "all_ms": [
+        81.49262576,
+        81.77185254,
+        81.72445583,
+        82.0568319,
+        86.52427743,
+        84.28112723,
+        82.25422454
+      ],
+      "median_ms": 82.0568319,
+      "final_plan": {
+        "query_optimization": {
+          "r_total_time_ms": 0.056249597
+        },
+        "query_block": {
+          "select_id": 1,
+          "cost": 211.6804047,
+          "r_loops": 1,
+          "r_total_time_ms": 82.25422454,
+          "nested_loop": [
+            {
+              "table": {
+                "table_name": "a",
+                "access_type": "ref",
+                "possible_keys": [
+                  "PRIMARY",
+                  "probe_status"
+                ],
+                "key": "probe_status",
+                "key_length": "42",
+                "used_key_parts": [
+                  "status"
+                ],
+                "ref": [
+                  "const"
+                ],
+                "loops": 1,
+                "r_loops": 1,
+                "rows": 1000,
+                "r_rows": 1000,
+                "cost": 0.14918572,
+                "r_table_time_ms": 0.095438496,
+                "r_other_time_ms": 0.063609329,
+                "r_engine_stats": {
+                  "pages_accessed": 6
+                },
+                "filtered": 100,
+                "r_total_filtered": 100,
+                "attached_condition": "a.`status` = 'COMPLETED'",
+                "r_filtered": 100,
+                "using_index": true
+              }
+            },
+            {
+              "table": {
+                "table_name": "t",
+                "access_type": "ref",
+                "possible_keys": [
+                  "uk_text_change_no",
+                  "idx_text_change_type",
+                  "idx_text_change_list"
+                ],
+                "key": "uk_text_change_no",
+                "key_length": "8",
+                "used_key_parts": [
+                  "analysis_id"
+                ],
+                "ref": [
+                  "bench.a.id"
+                ],
+                "loops": 1000,
+                "r_loops": 1000,
+                "rows": 1423,
+                "r_rows": 1435,
+                "cost": 211.531219,
+                "r_table_time_ms": 68.88558832,
+                "r_other_time_ms": 13.20783822,
+                "r_engine_stats": {
+                  "pages_accessed": 6962
+                },
+                "filtered": 100,
+                "r_total_filtered": 100,
+                "r_filtered": 100,
+                "using_index": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

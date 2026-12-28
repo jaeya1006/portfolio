@@ -1,4 +1,4 @@
-"""Run selected suites on disposable H2 and MariaDB instances, then run two independent checks."""
+"""Run selected suites on disposable H2 and MariaDB instances, then run three independent checks."""
 from pathlib import Path
 import csv
 import os
@@ -12,15 +12,16 @@ from benchmark import HERE, REV, database
 DELIVERY = '8cf27de19f0d7e3199faef8d1fb2bdc57057a5b8'
 PROJECTS = [
     ('shinhan-delivery', DELIVERY, '', ['*DeliveryCancellation*Test', '*DeliveryTimeout*Test'],
-     18, 'SettlementRollbackTest'),
+     18, ['SettlementRollbackTest']),
     ('dart-insight', REV, 'backend', ['*FavoriteCompanyApiTest', '*NewsCallUsageStoreTest',
-     '*CompanyNewsApiTest', '*ServiceStats*Test', '*SeasonChange*Test'], 21, 'NewsBudgetRaceTest')
+     '*CompanyNewsApiTest', '*ServiceStats*Test', '*SeasonChange*Test', '*NotificationApiTest',
+     '*SessionApiTest'], 35, ['NewsBudgetRaceTest', 'NotificationBoundaryTest'])
 ]
 
 
 def run(source, dest):
     with dest.open('x') as output, dest.with_suffix('.log').open('x') as log:
-        writer = csv.writer(output)
+        writer = csv.writer(output, lineterminator='\n')
         writer.writerow(['project','revision','class','db','tests','failures','errors','skipped','source'])
         with tempfile.TemporaryDirectory(dir='/tmp', prefix='checks-') as folder:
             tmp = Path(folder)
@@ -57,8 +58,10 @@ def run(source, dest):
                         if variant == 'extra':
                             checks = app / 'src/test/java/portfolio/checks'
                             checks.mkdir(parents=True)
-                            shutil.copy2(HERE / (extra+'.java'), checks)
-                            cases, expected = [f'portfolio.checks.{extra}'], 1
+                            for check in extra:
+                                shutil.copy2(HERE / (check+'.java'), checks)
+                            cases = [f'portfolio.checks.{check}' for check in extra]
+                            expected = len(extra)
                         cmd = ['./gradlew','--offline','test','--rerun']
                         for pattern in cases:
                             cmd.extend(['--tests', pattern])
@@ -75,7 +78,7 @@ def run(source, dest):
                             path = Path(subpath) / 'src/test/java' / (name.replace('.','/')+'.java')
                             link = f'https://github.com/ShinhanDSProject/{project}/blob/{revision}/{path}'
                             if variant == 'extra':
-                                link = f'https://github.com/jaeya1006/portfolio/blob/main/verification/{extra}.java'
+                                link = f'https://github.com/jaeya1006/portfolio/blob/main/verification/{name.split(".")[-1]}.java'
                             writer.writerow([project,revision,name.split('.')[-1],label,*numbers,link])
                         if tested != expected:
                             raise ValueError(f'Expected {expected}, got {tested}')

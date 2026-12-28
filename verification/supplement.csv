@@ -1,3 +1,4 @@
 project,revision,class,db,tests,failures,errors,skipped,source
 shinhan-delivery,8cf27de19f0d7e3199faef8d1fb2bdc57057a5b8,SettlementRollbackTest,MariaDB 12.3.3,1,0,0,0,https://github.com/jaeya1006/portfolio/blob/main/verification/SettlementRollbackTest.java
 dart-insight,300e0209ac51f3d9681e8f9ffd940fe3bbbadf0e,NewsBudgetRaceTest,MariaDB 12.3.3,1,0,0,0,https://github.com/jaeya1006/portfolio/blob/main/verification/NewsBudgetRaceTest.java
+dart-insight,300e0209ac51f3d9681e8f9ffd940fe3bbbadf0e,NotificationBoundaryTest,MariaDB 12.3.3,1,0,0,0,https://github.com/jaeya1006/portfolio/blob/main/verification/NotificationBoundaryTest.java
